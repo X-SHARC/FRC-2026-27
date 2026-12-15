@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRC Yazılım Akademisi</title>
+<meta name="claude:search" content="FRC robotik yarışması için yazılım takımına sıfırdan her şeyi öğreten Türkçe interaktif eğitim sitesi. WPILib, Java, command-based programlama, CTRE Phoenix 6, PID, swerve drive, odometri, AprilTag görü, PathPlanner otonom, SystemCore ve simülasyon konularını ders, quiz, kod alıştırması, simülasyon ve 3D robot modelleriyle anlatır. Koyu, teknik bir dokümantasyon sitesi ya da online kurs gibi görünür.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header id="top">
+  <button id="menuBtn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a href="#home" id="brand"><span class="logo"><i></i><i></i></span><span>FRC Yazılım Akademisi</span></a>
+  <div id="searchWrap">
+    <input id="search" type="search" placeholder="Ders, kavram ya da kod ara…" autocomplete="off" aria-label="Sitede ara">
+    <div id="results" hidden></div>
+  </div>
+  <div id="prog" title="Genel ilerleme"><div id="progBar"><i></i></div><span id="progTxt">0%</span></div>
+</header>
+<div id="shell">
+  <nav id="side" aria-label="Müfredat"></nav>
+  <div id="scrim"></div>
+  <main id="main"><p class="loading">FRC Yazılım Akademisi yükleniyor…</p></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/three3d.js"></script>
+<script src="js/c1.js"></script>
+<script src="js/c2.js"></script>
+<script src="js/c3.js"></script>
+<script src="js/c4.js"></script>
+<script src="js/c5.js"></script>
+<script src="js/c6.js"></script>
+<script>FRC.start()</script>
+</body>
+</html>
