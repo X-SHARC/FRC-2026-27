@@ -5,13 +5,16 @@ AdvantageKit'in TalonFX swerve şablonundan başlatıldı, swerve değerleri FRC
 
 ## Robotu ilk kez açmadan önce
 
-1. `generated/TunerConstants.java` içindeki `kCANBus` değerini swerve'in bağlı olduğu hatta göre ayarla.
-   Şu an `CAN_S0`; bu bir varsayım. 2025'te sürüş motorları roboRIO CAN hattındaydı.
+1. Swerve'i Systemcore'un `CAN_S2` portuna bağla (`TunerConstants.kCANBus`). CTRE'nin CAN FD desteği bu
+   portta, deneysel ve Systemcore'a
+   [ctre-canfd paketinin](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/CTR-Phoenix.md#downloads)
+   kurulmasını istiyor. Sorun çıkarsa swerve'i CANivore'a taşı ve `new CANBus("canavar")` kullan.
 2. Phoenix Tuner X ile bütün CTRE cihazlarını 2027 firmware'ine (27.0.X) güncelle ve CAN ID'lerini
    karşılaştır.
 3. CANcoder offsetlerini yeniden ölç. Koddaki değerler 2025 robotundan; modül sökülüp takıldıysa yanlıştır.
-4. Robotu takoza al, tekerlek yönlerini düşük hızda kontrol et.
-5. `Constants.speedMultiplier` 0.5 (2025'teki gibi). Tam hız için 1.0 yap.
+4. Modül konumlarını (`k...XPos`, `k...YPos`) yeni şasiye göre gir. Şu anki değerler 2025 şasisinden.
+5. Robotu takoza al, tekerlek yönlerini düşük hızda kontrol et.
+6. `Constants.speedMultiplier` 0.5 (2025'teki gibi). Tam hız için 1.0 yap.
 
 ## Kumanda (port 0)
 

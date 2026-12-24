@@ -90,11 +90,12 @@ public class TunerConstants {
   // Configs for the Pigeon; leave this null to skip applying Pigeon configs
   private static final Pigeon2Configuration pigeonConfigs = null;
 
-  // TODO(X-SHARC): 2025 used the roboRIO CAN bus. Set this to the Systemcore port the swerve is
-  // wired to, or use new CANBus("canavar") if it moves to the CANivore.
+  // Systemcore port S2 supports CAN FD for CTRE devices. It is experimental and needs CTRE's
+  // ctre-canfd package on the Systemcore. If it causes trouble, move the swerve to the CANivore
+  // and use new CANBus("canavar").
   // CAN bus that the devices are located on;
   // All swerve devices must share the same CAN bus
-  public static final CANBus kCANBus = new CANBus(CANPort.CAN_S0);
+  public static final CANBus kCANBus = new CANBus(CANPort.CAN_S2);
 
   // Measured robot speed (m/s) at 12 V applied output;
   // This is NOT the desired max robot speed - see MaxSpeed in RobotContainer instead;
@@ -164,6 +165,7 @@ public class TunerConstants {
   private static final boolean kFrontLeftSteerMotorInverted = true;
   private static final boolean kFrontLeftEncoderInverted = false;
 
+  // TODO(X-SHARC): All four module positions are from the 2025 chassis. Update them for 2027.
   private static final Distance kFrontLeftXPos = Inches.of(11.375);
   private static final Distance kFrontLeftYPos = Inches.of(11.375);
 
