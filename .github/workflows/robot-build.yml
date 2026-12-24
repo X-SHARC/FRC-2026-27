@@ -1,0 +1,28 @@
+name: Robot Build
+
+on:
+  push:
+    branches: [main]
+    paths: ["robot/**", ".github/workflows/robot-build.yml"]
+  pull_request:
+    paths: ["robot/**", ".github/workflows/robot-build.yml"]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: robot
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Grant execute permission
+        run: chmod +x gradlew
+      - name: Build robot code
+        run: ./gradlew build
